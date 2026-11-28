@@ -19,7 +19,7 @@ function del(m){if(!m)return;scene.remove(m);map.delete(key(m.userData.x,m.userD
 function height(x,z){return Math.floor(Math.sin(x*.32)+Math.cos(z*.27))}
 for(let x=-32;x<=32;x++)for(let z=-32;z<=32;z++){let h=height(x,z);for(let y=-2;y<=h;y++)add(x,y,z,y===h?0:1)}
 function tree(x,z){let y=height(x,z);for(let k=1;k<4;k++)add(x,y+k,z,3);for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)for(let c=2;c<6;c++)if(Math.abs(a)+Math.abs(b)+Math.abs(c-3)<5&&Math.random()>.15)add(x+a,y+c,z+b,4)}
-for(let i=0;i<55;i++){let x=Math.round(Math.random()*58-29),z=Math.round(Math.random()*58-29;if(Math.abs(x)<5&&Math.abs(z)<5)continue;tree(x,z)}
+for(let i=0;i<55;i++){let x=Math.round(Math.random()*58-29),z=Math.round(Math.random()*58-29);if(Math.abs(x)<5&&Math.abs(z)<5)continue;tree(x,z)}
 function topAt(x,z){let top=-99;for(let y=-2;y<30;y++)if(map.has(key(x,y,z)))top=Math.max(top,y);return top}
 const spawn={x:0,z:7};let pos=new T.Vector3(spawn.x,topAt(spawn.x,spawn.z)+2.7,spawn.z),vel=0,yaw=0,pitch=-.12,ground=false,mx=0,mz=0,selected=0,looking=false,px=0,py=0;
 cam.position.copy(pos);cam.rotation.set(pitch,yaw,0);
