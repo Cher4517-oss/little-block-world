@@ -23,7 +23,7 @@ let spawnX=0,spawnZ=7,pos=new T.Vector3(spawnX,groundY(spawnX,spawnZ)+2.8,spawnZ
 cam.position.copy(pos);cam.rotation.set(pitch,yaw,0);
 const ray=new T.Raycaster(),outline=new T.Mesh(geo,new T.MeshBasicMaterial({color:'white',wireframe:true}));scene.add(outline);let target=null,bar=document.getElementById('bar');
 icons.forEach((v,i)=>{let e=document.createElement('div');e.className='slot'+(i===0?' sel':'');e.textContent=v;e.onclick=()=>{selected=i;[...bar.children].forEach((q,j)=>q.classList.toggle('sel',j===i))};bar.appendChild(e)});
-function aim(){ray.setFromCamera(new T.Vector2(0,0),cam);const hit=ray.intersectObjects(blocks,false).find(v=>v.distance<6);target=hit||null;outline.visible=!!hit;if(hit)outline.position.copy(hit.object.position}
+function aim(){ray.setFromCamera(new T.Vector2(0,0),cam);const hit=ray.intersectObjects(blocks,false).find(v=>v.distance<6);target=hit||null;outline.visible=!!hit;if(hit)outline.position.copy(hit.object.position)}
 function place(){aim();if(!target)return;const normal=target.face.normal.clone().transformDirection(target.object.matrixWorld);const p=target.object.position.clone().add(normal);const x=Math.round(p.x),y=Math.round(p.y),z=Math.round(p.z);if(map.has(key(x,y,z)))return; // do not place a block inside player
 if(Math.abs(x-pos.x)<.8&&Math.abs(z-pos.z)<.8&&Math.abs(y-pos.y)<1.8)return;add(x,y,z,selected)}
 function breakB(){aim();if(target)del(target.object)}
